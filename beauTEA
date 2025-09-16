@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tea Haven Shop</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f0;
+      color: #333;
+    }
+    header {
+      background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    header h1 { font-size: 3em; margin: 0; }
+    header p { font-size: 1.2em; }
+
+    nav {
+      background-color: #8b5e3c;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .container { max-width: 1200px; margin: auto; padding: 20px; }
+
+    .products { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card h3 { color: #8b5e3c; margin: 10px 0; }
+    .card p { padding: 0 10px; }
+    .card button {
+      margin: 15px 0;
+      padding: 10px 20px;
+      background-color: #8b5e3c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .card button:hover { background-color: #a07655; }
+
+    #cart {
+      margin-top: 40px;
+      background-color: #fff3e0;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    #cart h2 { color: #8b5e3c; }
+    #cart ul { list-style: none; padding: 0; }
+    #cart li { padding: 5px 0; }
+
+    footer {
+      background-color: #8b5e3c;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    @media(max-width: 768px){ .products { flex-direction: column; align-items: center; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tea Haven</h1>
+    <p>Experience the finest teas from around the world</p>
+  </header>
+
+  <nav>
+    <a href="#green">Green Tea</a>
+    <a href="#black">Black Tea</a>
+    <a href="#herbal">Herbal Tea</a>
+    <a href="#cart">Cart</a>
+  </nav>
+
+  <div class="container">
+    <div class="products">
+      <div class="card" id="green">
+        <img src="https://images.unsplash.com/photo-1579033460934-0d2833d6dbec?auto=format&fit=crop&w=800&q=80" alt="Green Tea">
+        <h3>Green Tea</h3>
+        <p>$10 - Refreshing and rich in antioxidants.</p>
+        <button onclick="addToCart('Green Tea', 10)">Add to Cart</button>
+      </div>
+
+      <div class="card" id="black">
+        <img src="https://images.unsplash.com/photo-1600181954490-cf87d681391d?auto=format&fit=crop&w=800&q=80" alt="Black Tea">
+        <h3>Black Tea</h3>
+        <p>$12 - Strong, bold, and energizing.</p>
+        <button onclick="addToCart('Black Tea', 12)">Add to Cart</button>
+      </div>
+
+      <div class="card" id="herbal">
+        <img src="https://images.unsplash.com/photo-1606788075764-df7aebd5246b?auto=format&fit=crop&w=800&q=80" alt="Herbal Tea">
+        <h3>Herbal Tea</h3>
+        <p>$8 - Caffeine-free and calming.</p>
+        <button onclick="addToCart('Herbal Tea', 8)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div id="cart">
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p><strong>Total: $<span id="total">0</span></strong></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Tea Haven. All rights reserved.
+  </footer>
+
+  <script>
+    const cartItems = [];
+    let total = 0;
+
+    function addToCart(item, price){
+      cartItems.push({item, price});
+      total += price;
+      renderCart();
+    }
+
+    function renderCart(){
+      const list = document.getElementById('cart-items');
+      list.innerHTML = '';
+      cartItems.forEach((product, index) => {
+        list.innerHTML += `<li>${product.item} - $${product.price} <button onclick="removeFromCart(${index})">Remove</button></li>`;
+      });
+      document.getElementById('total').innerText = total;
+    }
+
+    function removeFromCart(index){
+      total -= cartItems[index].price;
+      cartItems.splice(index, 1);
+      renderCart();
+    }
+  </script>
+
+</body>
+</html>
